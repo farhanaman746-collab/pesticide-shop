@@ -167,7 +167,7 @@ const products = [
 (async () => {
   const client = new MongoClient(uri);
   await client.connect();
-  const db = client.db();
+  const db = client.db(process.env.MONGODB_DB || "pesticideshop");
 
   const now = new Date();
   await db.collection("categories").deleteMany({});
